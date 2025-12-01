@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L0 - Save and Load User Notes</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      padding: 10px;
+      resize: none;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 15px;
+      margin-right: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      color: white;
+    }
+    #saveBtn { background: #2563eb; }
+    #loadBtn { background: #059669; }
+    #clearBtn { background: #dc2626; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>L0 - Save and Load User Notes</h2>
+
+    <!-- Textarea for user notes -->
+    <textarea id="notesArea" placeholder="Type your notes here..."></textarea>
+
+    <br><br>
+
+    <!-- Buttons -->
+    <button id="saveBtn">Save Notes</button>
+    <button id="loadBtn">Load Notes</button>
+    <button id="clearBtn">Clear Notes</button>
+  </div>
+
+  <script>
+    /**********************************************************
+     * L0 - Save and Load User Notes
+     * Using localStorage to save user notes permanently.
+     **********************************************************/
+
+    const notesArea = document.getElementById("notesArea");
+    const saveBtn = document.getElementById("saveBtn");
+    const loadBtn = document.getElementById("loadBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    /****************************************************
+     * 1) Auto-load notes on page load
+     ****************************************************/
+    window.addEventListener("load", function () {
+      const savedNotes = localStorage.getItem("userNotes");
+
+      if (savedNotes) {
+        notesArea.value = savedNotes; // put saved notes into textarea
+      }
+    });
+
+    /****************************************************
+     * 2) Save Notes button
+     ****************************************************/
+    saveBtn.addEventListener("click", function () {
+      const notes = notesArea.value.trim(); // remove spaces
+
+      // validation (do not save empty notes)
+      if (notes === "") {
+        alert("Notes cannot be empty!");
+        return;
+      }
+
+      // save notes inside localStorage
+      localStorage.setItem("userNotes", notes);
+
+      alert("Notes saved successfully!");
+    });
+
+    /****************************************************
+     * 3) Load Notes button
+     ****************************************************/
+    loadBtn.addEventListener("click", function () {
+      const savedNotes = localStorage.getItem("userNotes");
+
+      if (savedNotes) {
+        notesArea.value = savedNotes;
+        alert("Notes loaded!");
+      } else {
+        alert("No notes saved yet.");
+      }
+    });
+
+    /****************************************************
+     * 4) Clear Notes button
+     ****************************************************/
+    clearBtn.addEventListener("click", function () {
+      localStorage.removeItem("userNotes");
+      notesArea.value = ""; // also clear textarea
+      alert("Notes cleared!");
+    });
+  </script>
+</body>
+</html>
